@@ -12,10 +12,14 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
 public class FraudDetectionService {
+
+    @Value("${FRAUD_API_URL:http://127.0.0.1:8000}")
+    private String fraudApiUrl;
 
     public Map<String, Object> checkTransaction(
             BigDecimal amount, int transactionCount) throws Exception {
@@ -30,13 +34,15 @@ public class FraudDetectionService {
                     transactionCount
                 );
 
-        URL url = new URL("http://127.0.0.1:8000/predict");
+        URL url = new URL(fraudApiUrl + "/predict");
 
         HttpURLConnection connection =
                 (HttpURLConnection) url.openConnection();
 
         connection.setRequestMethod("POST");
         connection.setDoOutput(true);
+        connection.setConnectTimeout(10000);
+        connection.setReadTimeout(30000);
         connection.setRequestProperty(
                 "Content-Type", "application/json");
         connection.setRequestProperty(
