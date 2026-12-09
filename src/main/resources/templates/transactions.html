@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultIQ | Transaction History</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #172554;
+        }
+
+        nav {
+            background: #102a56;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            color: white;
+            font-size: 25px;
+            letter-spacing: 1px;
+        }
+
+        nav h2 span {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            background: #1e477c;
+            padding: 10px 16px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            background: #2563a6;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 40px 25px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #173b70;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            overflow-x: auto;
+        }
+
+        .table-title {
+            color: #173b70;
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px 14px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #102a56;
+            color: white;
+            font-weight: 600;
+        }
+
+        tbody tr:hover {
+            background: #f1f6ff;
+        }
+
+        .deposit {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .withdrawal {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .status {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .empty {
+            padding: 25px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #087db5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 12px;
+            }
+
+            .table-container {
+                padding: 16px;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>Vault<span>IQ</span></h2>
+    <a th:href="@{/dashboard}">Back to Dashboard</a>
+</nav>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Transaction History</h1>
+        <p>View and track your banking transactions securely.</p>
+    </div>
+
+    <div class="table-container">
+
+        <h3 class="table-title">Your Recent Transactions</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Date & Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="transaction : ${transactions}">
+
+                    <td th:text="${transaction.id}"></td>
+
+                    <td>
+                        <span th:text="${transaction.type}"
+                              th:class="${transaction.type == 'DEPOSIT' ? 'deposit' : 'withdrawal'}">
+                        </span>
+                    </td>
+
+                    <td>
+                        ₹<span th:text="${transaction.amount}"></span>
+                    </td>
+
+                    <td th:text="${#temporals.format(transaction.timestamp, 'dd MMM yyyy, hh:mm a')}"></td>
+
+                    <td>
+                        <span class="status"
+                              th:text="${transaction.status}">
+                        </span>
+                    </td>
+
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="empty"
+             th:if="${#lists.isEmpty(transactions)}">
+            No transactions found.
+        </div>
+
+        <a class="back" th:href="@{/dashboard}">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    © 2026 VaultIQ. Intelligent Banking. Smarter Security.
+</div>
+
+</body>
+</html>

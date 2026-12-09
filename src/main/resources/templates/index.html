@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultIQ | Intelligent Banking</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5f8ff;
+            color: #172554;
+        }
+
+        nav {
+            background: #0b1f42;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav h2 {
+            color: #38bdf8;
+            font-size: 26px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 28px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            min-height: 570px;
+            padding: 90px 8%;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 85% 35%, #2563a655, transparent 30%),
+                linear-gradient(120deg, #0b1f42, #17477e);
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #ffffff18;
+            color: #7dd3fc;
+            border: 1px solid #38bdf855;
+            padding: 9px 16px;
+            border-radius: 30px;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 58px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #38bdf8;
+            color: #082447;
+            padding: 15px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #7dd3fc;
+            transform: translateY(-3px);
+        }
+
+        .features {
+            padding: 85px 8%;
+            text-align: center;
+        }
+
+        .section-tag {
+            color: #0284c7;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .features h2,
+        .about h2 {
+            font-size: 34px;
+            margin-top: 12px;
+            color: #102a56;
+        }
+
+        .section-description {
+            color: #64748b;
+            margin-top: 12px;
+            line-height: 1.7;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-top: 45px;
+        }
+
+        .card {
+            background: white;
+            padding: 32px 25px;
+            border-radius: 15px;
+            text-align: left;
+            box-shadow: 0 8px 25px #102a5610;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px #102a5620;
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            background: #e0f2fe;
+            color: #0284c7;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            font-size: 25px;
+            margin-bottom: 22px;
+        }
+
+        .card h3 {
+            color: #163b70;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .ai-section {
+            margin: 10px 8% 80px;
+            padding: 55px;
+            border-radius: 20px;
+            background: linear-gradient(120deg, #102a56, #1d4e89);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .ai-section h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .ai-section p {
+            color: #dbeafe;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        .ai-icon {
+            font-size: 75px;
+        }
+
+        .about {
+            padding: 65px 8%;
+            text-align: center;
+            background: white;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: 20px auto 0;
+            color: #64748b;
+            line-height: 1.9;
+        }
+
+        footer {
+            background: #0b1f42;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 28px 15px;
+            line-height: 1.8;
+        }
+
+        footer strong {
+            color: #38bdf8;
+        }
+
+        @media(max-width: 650px) {
+            nav {
+                padding: 18px 5%;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 9px;
+                font-size: 14px;
+            }
+
+            .hero {
+                padding: 75px 6%;
+                min-height: 480px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .features {
+                padding: 65px 6%;
+            }
+
+            .ai-section {
+                margin: 0 5% 55px;
+                padding: 32px 25px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .ai-icon {
+                font-size: 50px;
+            }
+
+            .features h2,
+            .about h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>VaultIQ</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="tag">✦ SMARTER DIGITAL BANKING</div>
+
+        <h1>
+            Bank Smarter.<br>
+            Stay <span>Safer.</span>
+        </h1>
+
+        <p>
+            Experience intelligent digital banking with secure transactions,
+            seamless money management and AI-powered fraud detection.
+        </p>
+
+        <a href="/register" class="btn">Get Started →</a>
+
+    </div>
+</section>
+
+<section class="features" id="services">
+
+    <div class="section-tag">OUR SERVICES</div>
+    <h2>Everything You Need in One Place</h2>
+
+    <p class="section-description">
+        Simple, convenient and secure banking services designed for you.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">👤</div>
+            <h3>Account Management</h3>
+            <p>
+                Manage your customer profile and access your banking
+                information conveniently.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💳</div>
+            <h3>Easy Transactions</h3>
+            <p>
+                Deposit and withdraw money while keeping track of
+                your account activity.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">↗</div>
+            <h3>Money Transfer</h3>
+            <p>
+                Transfer funds between registered customer accounts
+                through a simple interface.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Transaction History</h3>
+            <p>
+                Review your previous transactions and monitor
+                your banking activity.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="ai-section">
+
+    <div>
+        <div class="section-tag">INTELLIGENT SECURITY</div>
+
+        <h2>AI-Powered Fraud Detection</h2>
+
+        <p>
+            VaultIQ integrates machine learning to analyze transaction
+            amount and transaction count. Its Random Forest model identifies
+            potentially suspicious transactions and displays fraud
+            probability and risk classification.
+        </p>
+    </div>
+
+    <div class="ai-icon">🛡️</div>
+
+</section>
+
+<section class="about" id="about">
+
+    <div class="section-tag">ABOUT US</div>
+
+    <h2>Banking Meets Intelligence</h2>
+
+    <p>
+        VaultIQ is a full-stack digital banking project that combines
+        secure banking operations with artificial intelligence.
+        Built using Java Spring Boot, MySQL and Python, it demonstrates
+        how modern web technologies and machine learning can work
+        together to support smarter financial transaction monitoring.
+    </p>
+
+</section>
+
+<footer>
+    <p><strong>VaultIQ</strong> | Intelligent Digital Banking</p>
+    <p>© 2026 VaultIQ. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

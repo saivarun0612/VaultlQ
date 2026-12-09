@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultIQ | AI Fraud Detection</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f3f6fc;
+            color: #142b50;
+            padding: 25px;
+        }
+
+        header {
+            background: #0b1f42;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 12px;
+        }
+
+        header h1 {
+            color: #38bdf8;
+            font-size: 27px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        header a:hover {
+            color: #38bdf8;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 45px auto;
+            background: white;
+            padding: 38px;
+            border-radius: 17px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            text-align: center;
+            color: #0879b9;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #173b70;
+            margin-bottom: 12px;
+            font-size: 27px;
+        }
+
+        .description {
+            text-align: center;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-top: 9px;
+            box-sizing: border-box;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #0879b9;
+            box-shadow: 0 0 0 3px #0879b920;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 27px;
+            background: linear-gradient(120deg, #0879b9, #07558b);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #064c7c;
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 28px;
+            padding: 24px;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .result h3 {
+            color: #173b70;
+            margin-bottom: 15px;
+        }
+
+        .result p {
+            margin: 10px 0;
+            color: #334155;
+        }
+
+        .probability {
+            font-size: 34px;
+            font-weight: 800;
+            color: #0879b9;
+            margin: 12px 0 22px;
+        }
+
+        .risk {
+            font-weight: 800;
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        .high {
+            color: #dc2626;
+        }
+
+        .medium {
+            color: #d97706;
+        }
+
+        .low {
+            color: #15803d;
+        }
+
+        .error {
+            color: #991b1b;
+            background: #fee2e2;
+            padding: 12px;
+            margin-top: 20px;
+            border-radius: 7px;
+            text-align: center;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #0879b9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            header {
+                padding: 18px;
+            }
+
+            .container {
+                margin: 25px auto;
+                padding: 27px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>VaultIQ</h1>
+    <a th:href="@{/dashboard}">← Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="logo">VaultIQ</div>
+    <p class="tagline">BANK SMARTER. STAY SAFER.</p>
+
+    <h2>AI Fraud Detection</h2>
+
+    <p class="description">
+        Analyze financial transactions using our
+        Random Forest machine learning model.
+    </p>
+
+    <form th:action="@{/fraud-check}" method="post">
+
+        <label>Transaction Amount (₹)</label>
+
+        <input type="number"
+               name="amount"
+               min="0.01"
+               step="0.01"
+               placeholder="Enter transaction amount"
+               required>
+
+        <label>Transaction Count</label>
+
+        <input type="number"
+               name="transactionCount"
+               min="0"
+               step="1"
+               placeholder="Enter transaction count"
+               required>
+
+        <button type="submit">Analyze Transaction →</button>
+
+    </form>
+
+    <div class="result" th:if="${prediction != null}">
+
+        <h3>AI Prediction:
+            <span th:text="${prediction}"></span>
+        </h3>
+
+        <p>Transaction Amount:
+            ₹<span th:text="${amount}"></span>
+        </p>
+
+        <p>Transaction Count:
+            <span th:text="${transactionCount}"></span>
+        </p>
+
+        <hr style="border:0; border-top:1px solid #cbd5e1; margin:20px 0;">
+
+        <h3>Fraud Probability</h3>
+
+        <div class="probability">
+            <span th:text="${#numbers.formatDecimal(fraudProbability, 1, 2)}"></span>%
+        </div>
+
+        <h3>Risk Classification</h3>
+
+        <p class="risk"
+           th:classappend="${riskLevel == 'High'} ? ' high' :
+                           (${riskLevel == 'Medium'} ? ' medium' : ' low')"
+           th:text="${riskLevel}">
+        </p>
+
+    </div>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <a class="back" th:href="@{/dashboard}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

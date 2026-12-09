@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultIQ | My Profile</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f3f6fc;
+            color: #142b50;
+        }
+
+        header {
+            background: #0b1f42;
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: #38bdf8;
+            margin: 0;
+            font-size: 27px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        header a:hover {
+            color: #38bdf8;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 55px auto;
+            padding: 38px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #17477e;
+            margin-top: 0;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccd5e2;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #0879b9;
+            box-shadow: 0 0 0 3px #0879b920;
+        }
+
+        .readonly {
+            background: #eef2f7;
+            color: #64748b;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 28px;
+            padding: 14px;
+            background: linear-gradient(120deg, #0879b9, #07558b);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #064c7c;
+            transform: translateY(-2px);
+        }
+
+        .success {
+            color: #166534;
+            background: #dcfce7;
+            padding: 12px;
+            border-radius: 7px;
+            margin-top: 15px;
+        }
+
+        .error {
+            color: #991b1b;
+            background: #fee2e2;
+            padding: 12px;
+            border-radius: 7px;
+            margin-top: 15px;
+        }
+
+        @media(max-width: 650px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .container {
+                margin: 30px 5%;
+                padding: 26px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>VaultIQ</h1>
+    <a th:href="@{/dashboard}">← Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <h2>My Profile</h2>
+    <p class="subtitle">View and update your personal information.</p>
+
+    <p class="success" th:if="${success}" th:text="${success}"></p>
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <form th:action="@{/profile}" method="post">
+
+        <label>Full Name</label>
+        <input type="text"
+               name="fullName"
+               th:value="${customer.fullName}"
+               maxlength="100"
+               required>
+
+        <label>Email Address</label>
+        <input type="email"
+               th:value="${customer.email}"
+               class="readonly"
+               readonly>
+
+        <label>Phone Number</label>
+        <input type="tel"
+               name="phone"
+               th:value="${customer.phone}"
+               pattern="[0-9]{10}"
+               maxlength="10"
+               required>
+
+        <label>Account Number</label>
+        <input type="text"
+               th:value="${customer.accountNumber}"
+               class="readonly"
+               readonly>
+
+        <button type="submit">Save Changes →</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

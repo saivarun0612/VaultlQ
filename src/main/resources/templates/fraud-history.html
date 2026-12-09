@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultIQ | Fraud History</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            margin: 0;
+            padding: 25px;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: #102a56;
+            color: white;
+            padding: 20px 35px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            color: #38bdf8;
+        }
+
+        .tagline {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-top: 5px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        h2 {
+            color: #173b70;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #173b70;
+            color: white;
+            font-weight: 600;
+        }
+
+        tbody tr:hover {
+            background: #f1f6ff;
+        }
+
+        .high {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .medium {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .low {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .primary {
+            background: #173b70;
+            color: white;
+        }
+
+        .secondary {
+            background: #e8eef8;
+            color: #173b70;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .navbar {
+                padding: 17px;
+            }
+
+            .container {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div>
+        <div class="brand">Vault<span>IQ</span></div>
+        <div class="tagline">Intelligent Banking. Smarter Security.</div>
+    </div>
+</div>
+
+<div class="container">
+
+    <h2>AI Fraud Prediction History</h2>
+
+    <p class="description">
+        Review previously analysed transactions and their AI-generated risk assessments.
+    </p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Amount (₹)</th>
+                <th>Transaction Count</th>
+                <th>Prediction</th>
+                <th>Fraud Probability</th>
+                <th>Risk Level</th>
+                <th>Date & Time</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="item : ${predictions}">
+
+                <td th:text="${item.id}"></td>
+
+                <td th:text="${item.amount}"></td>
+
+                <td th:text="${item.transactionCount}"></td>
+
+                <td th:text="${item.prediction}"></td>
+
+                <td>
+                    <span th:text="${#numbers.formatDecimal(item.fraudProbability, 1, 2)}"></span>%
+                </td>
+
+                <td>
+                    <span th:text="${item.riskLevel}"
+                          th:classappend="${item.riskLevel == 'High'} ? ' high' :
+                                          (${item.riskLevel == 'Medium'} ? ' medium' : ' low')">
+                    </span>
+                </td>
+
+                <td th:text="${#temporals.format(item.timestamp, 'dd-MM-yyyy HH:mm:ss')}"></td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(predictions)}">
+                <td colspan="7" class="empty">
+                    No fraud predictions found.
+                </td>
+            </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <div class="actions">
+        <a th:href="@{/fraud-check}" class="btn primary">
+            AI Fraud Detection
+        </a>
+
+        <a th:href="@{/dashboard}" class="btn secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
